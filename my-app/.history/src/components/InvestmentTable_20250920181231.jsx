@@ -1,0 +1,37 @@
+function InvestmentTable({ data, currentPrice }) {
+  return (
+    <table className="table table-bordered mt-4">
+      <thead>
+        <tr>
+          <th>Ay</th>
+          <th>Gram</th>
+          <th>Alış Fiyatı</th>
+          <th>Toplam Tutar</th>
+          <th>Güncel Değer</th>
+          <th>Kâr/Zarar</th>
+        </tr>
+      </thead>
+      <tbody>
+        {data.map((entry, i) => {
+          const total = entry.grams * entry.price;
+          const currentValue = entry.grams * currentPrice;
+          const profit = currentValue - total;
+          return (
+            <tr key={i}>
+              <td>{entry.month}</td>
+              <td>{entry.grams}</td>
+              <td>₺{entry.price.toFixed(2)}</td>
+              <td>₺{total.toFixed(2)}</td>
+              <td>₺{currentValue.toFixed(2)}</td>
+              <td className={profit >= 0 ? 'text-success' : 'text-danger'}>
+                ₺{profit.toFixed(2)}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}
+
+export default InvestmentTable;
